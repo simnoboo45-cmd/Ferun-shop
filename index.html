@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+
+<html lang="th">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+    <title>🎨 ร้านของเป้อ (Paper's Shop)</title>
+
+   
+
+    <!-- Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@300;400;500;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+   
+
+    <!-- Icons -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+   
+
+    <!-- Tailwind CSS -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+
+        tailwind.config = {
+
+            theme: {
+
+                extend: {
+
+                    fontFamily: {
+
+                        sans: ['Mitr', 'sans-serif'], /* เปลี่ยนฟอนต์หลักทั้งหมดเป็น Mitr */
+
+                        cute: ['Mitr', 'sans-serif'],
+
+                    },
+
+                    colors: {
+
+                        p_bg: '#eef5fb',         /* สีพื้นหลังฟ้าน้ำแข็งอ่อนสุด */
+
+                        p_card_main: '#8cb1dd',  /* สีฟ้า Periwinkle สว่าง */
+
+                        p_card_light: '#c9def4', /* สีฟ้าอ่อนละมุน */
+
+                        p_card_dark: '#6b95cc',  /* สีฟ้าคริสตัลเข้ม */
+
+                        p_white_glow: '#ffffff', /* สีขาวสว่าง */
+
+                        p_text: '#4a6b99'        /* สีตัวหนังสือฟ้าหม่น ให้อ่านง่าย */
+
+                    },
+
+                    boxShadow: {
+
+                        'pop': '4px 4px 0px rgba(107, 149, 204, 0.25)', /* เงาสีฟ้าละมุนๆ */
+
+                        'pop-hover': '6px 6px 0px rgba(107, 149, 204, 0.35)',
+
+                        'glow': '0 0 15px rgba(255, 255, 255, 0.8)'
+
+                    }
+
+                }
+
+            }
+
+        }
+
+    </script>
+
+
+    <style>
+
+        /* Center for Desktop, Full width for Mobile */
+
+        body {
+
+            background-color: #d0e0f0; /* สีพื้นหลังนอกกรอบบน Desktop */
+
+            display: flex;
+
+            justify-content: center;
+
+            color: #4a6b99;
+
+            margin: 0;
+
+            min-height: 100vh;
+
+        }
+
+
+        /* Mobile App Container */
+
+        #app-container {
+
+            width: 100%;
+
+            max-width: 430px; /* iPhone Pro Max width */
+
+            min-height: 100vh;
+
+            background-color: #eef5fb;
+
+            background-image: radial-gradient(#c9def4 1.5px, transparent 1.5px);
+
+            background-size: 20px 20px;
+
+            position: relative;
+
+            overflow-x: hidden;
+
+            box-shadow: 0 0 30px rgba(107, 149, 204, 0.3);
+
+        }
+
+
+        /* Floating Animations */
+
+        @keyframes float {
+
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+
+            50% { transform: translateY(-8px) rotate(3deg); }
+
+        }
+
+        @keyframes spin-slow {
+
+            0% { transform: rotate(0deg); }
+
+            100% { transform: rotate(360deg); }
+
+        }
+
+        @keyframes pulse-glow {
+
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+
+            50% { opacity: 1; transform: scale(1.1); }
+
+        }
+
+
+        .animate-float { animation: float 3s ease-in-out infinite; }
+
+        .animate-spin-slow { animation: spin-slow 15s linear infinite; }
+
+        .animate-pulse-glow { animation: pulse-glow 4s ease-in-out infinite; }
+
+
+        /* Custom Card Styles */
+
+        .pop-card {
+
+            transition: transform 0.2s ease;
+
+        }
+
+        .pop-card:active {
+
+            transform: scale(0.97);
+
+        }
+
+
+        /* Speech Bubble Tail for Mobile (Points UP) */
+
+        .speech-bubble {
+
+            position: relative;
+
+        }
+
+        .speech-bubble::before {
+
+            content: '';
+
+            position: absolute;
+
+            left: 50%;
+
+            transform: translateX(-50%);
+
+            top: -12px;
+
+            border-left: 12px solid transparent;
+
+            border-right: 12px solid transparent;
+
+            border-bottom: 15px solid #8cb1dd; /* Match p_card_main */
+
+        }
+
+
+        /* Hide scrollbar for a cleaner app feel */
+
+        ::-webkit-scrollbar { display: none; }
+
+
+        /* New Drifting Animations (ไอคอนลอยผ่านหน้าจอ) */
+
+        @keyframes driftRight {
+
+            0% { left: -20%; transform: translateY(0) rotate(0deg); opacity: 0; }
+
+            15% { opacity: 0.8; }
+
+            85% { opacity: 0.8; }
+
+            100% { left: 120%; transform: translateY(-40px) rotate(180deg); opacity: 0; }
+
+        }
+
+        @keyframes driftLeft {
+
+            0% { right: -20%; transform: translateY(0) rotate(0deg); opacity: 0; }
+
+            15% { opacity: 0.6; }
+
+            85% { opacity: 0.6; }
+
+            100% { right: 120%; transform: translateY(50px) rotate(-180deg); opacity: 0; }
+
+        }
+
+        .animate-drift-r { animation: driftRight 16s linear infinite; }
+
+        .animate-drift-l { animation: driftLeft 20s linear infinite; }
+
+        .animate-drift-r-slow { animation: driftRight 25s linear infinite; animation-delay: -7s; }
+
+        .animate-drift-l-slow { animation: driftLeft 28s linear infinite; animation-delay: -12s; }
+
+    </style>
+
+</head>
+
+<body class="antialiased font-sans">
+
+
+    <!-- Mobile Wrapper -->
+
+    <div id="app-container">
+
+
+        <!-- Background Ethereal Doodles (ปรับให้ลอยผ่านไปมา) -->
+
+        <div class="absolute top-12 animate-drift-r text-white text-3xl pointer-events-none z-0"><i class="fa-solid fa-sparkles drop-shadow-md"></i></div>
+
+        <div class="absolute top-32 animate-drift-l text-p_card_light text-4xl pointer-events-none z-0"><i class="fa-regular fa-snowflake"></i></div>
+
+        <div class="absolute top-80 animate-drift-r-slow text-p_card_light text-2xl pointer-events-none z-0"><i class="fa-solid fa-certificate"></i></div>
+
+        <div class="absolute top-[400px] animate-drift-l-slow text-white text-3xl pointer-events-none z-0"><i class="fa-solid fa-wand-magic-sparkles drop-shadow-md"></i></div>
+
+        <div class="absolute bottom-56 animate-drift-r text-white text-2xl pointer-events-none z-0" style="animation-delay: -4s;"><i class="fa-solid fa-star drop-shadow-md"></i></div>
+
+        <div class="absolute bottom-20 animate-drift-l text-p_card_light text-3xl pointer-events-none z-0" style="animation-delay: -8s;"><i class="fa-regular fa-gem"></i></div>
+
+       
+
+        <div class="absolute top-[250px] animate-drift-r-slow text-white text-2xl pointer-events-none z-0" style="animation-delay: -2s;"><i class="fa-solid fa-cloud"></i></div>
+
+        <div class="absolute top-[500px] animate-drift-l-slow text-p_card_light text-4xl pointer-events-none z-0" style="animation-delay: -5s;"><i class="fa-solid fa-moon"></i></div>
+
+        <div class="absolute bottom-32 animate-drift-r text-p_card_main text-3xl pointer-events-none z-0" style="animation-delay: -10s;"><i class="fa-solid fa-heart"></i></div>
+
+
+        <!-- Main Content -->
+
+        <main class="px-5 py-8 relative z-10">
+
+           
+
+            <!-- Header Logo Area -->
+
+            <div class="text-center mb-6 relative">
+
+                <h1 class="font-cute text-[2.75rem] font-bold tracking-wider inline-block relative text-white leading-none mt-2">
+
+                    <span class="text-p_card_dark drop-shadow-[2px_2px_0_#fff]">P</span><span class="text-white drop-shadow-[2px_2px_0_#8cb1dd]">a</span><span class="text-p_card_main drop-shadow-[2px_2px_0_#fff]">p</span><span class="text-white drop-shadow-[2px_2px_0_#c9def4]">e</span><span class="text-p_card_light drop-shadow-[2px_2px_0_#6b95cc]">r</span>
+
+                </h1>
+
+                <p class="font-cute text-p_card_dark text-sm mt-1 rotate-[-2deg] opacity-80">ร้านของเป้อ ยินดีต้อนรับค่า ❄️</p>
+
+            </div>
+
+
+            <!-- Profile Section -->
+
+            <div class="flex flex-col items-center mb-8">
+
+                <!-- Intro Chat Bubble -->
+
+                <div class="bg-p_card_main rounded-[24px] p-5 shadow-pop w-full text-white mt-2">
+
+                    <div class="flex justify-between items-center mb-3">
+
+                        <h2 class="font-cute text-xl font-bold drop-shadow-sm">Welcome to my shop!</h2>
+
+                        <a href="https://www.facebook.com/share/18cQwtcDS5/" target="_blank" class="bg-white text-p_card_dark font-bold font-cute px-3 py-1 rounded-full active:scale-95 transition shadow-sm text-[11px]">
+
+                            <i class="fa-brands fa-facebook mr-1 text-p_card_main"></i> ติดต่อเป้อ
+
+                        </a>
+
+                    </div>
+
+                    <div class="text-[13px] space-y-2 text-[#f4f8fd] leading-snug font-medium">
+
+                        <p>แม่ค้าชื่อ <strong class="text-white text-sm">เป้อ (Paper)</strong> เรียกเป้อได้เลยพิมพ์ง่ายกว่า! (อายุ 18 เดือนตุลาปีนี้คับ)</p>
+
+                        <p>เป้อเป็นเด็กศิลป์จีนและเป็นสภาด้วย หากงานล่าช้าส่วนใหญ่จะติดธุระ แต่จะแจ้งทุกครั้งน้า (ถ้ารอไม่ไหวคืนเงินเต็มจำนวนได้ค่ะ)</p>
+
+                        <div class="bg-white/20 backdrop-blur-sm inline-block px-3 py-1.5 rounded-xl mt-1 text-white text-[11px] border border-white/30">
+
+                            <i class="fa-solid fa-comment-dots mr-1"></i> เฟรนลี่มาก เมคเฟรนได้ ปรึกษาเรื่องเรียนได้คับ!
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Menus / Actions -->
+
+            <div class="space-y-3 mb-6">
+
+                <!-- How to order -->
+
+                <div class="bg-white rounded-[20px] p-4 shadow-pop text-p_text border border-p_card_light">
+
+                    <h3 class="font-cute text-lg font-bold mb-3 text-p_card_dark"><i class="fa-solid fa-cart-shopping text-p_card_main"></i> วิธีการสั่งงาน</h3>
+
+                    <ul class="space-y-2.5 text-[12px] font-medium leading-snug">
+
+                        <li class="flex gap-2">
+
+                            <span class="bg-p_card_light text-p_card_dark w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 font-cute text-[10px]">1</span>
+
+                            <p>แจ้งแนวป้ายและจำนวนที่ต้องการ</p>
+
+                        </li>
+
+                        <li class="flex gap-2">
+
+                            <span class="bg-p_card_light text-p_card_dark w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 font-cute text-[10px]">2</span>
+
+                            <p>เลือกตูน/บล็อค (ถ้าใส่ตูน ร้านแต่งให้เข้ากันเอง)</p>
+
+                        </li>
+
+                        <li class="flex gap-2">
+
+                            <span class="bg-p_card_light text-p_card_dark w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 font-cute text-[10px]">3</span>
+
+                            <p><strong class="text-p_card_dark">บรีฟงานให้ชัดเจน</strong> (แนวป้าย โทนสี สีตูน) <br><span class="text-[10px] text-p_card_main">*ให้ร้านออกแบบให้หมด=แก้ได้แค่จุดเล็กน้อยนะคะ</span></p>
+
+                        </li>
+
+                        <li class="flex gap-2">
+
+                            <span class="bg-p_card_light text-p_card_dark w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 font-cute text-[10px]">4</span>
+
+                            <p>ชำระเงินแจ้งสลิป = รอรับงาน (ปกติ 24ชม.)</p>
+
+                        </li>
+
+                    </ul>
+
+                </div>
+
+
+                <!-- Check Queue -->
+
+                <a href="https://docs.google.com/spreadsheets/d/1BDTBCUy7vWfFthAiyXypIB2beNHgDa1YK-DLDk8e-9w/edit?usp=drivesdk" target="_blank" class="bg-p_card_light text-p_card_dark rounded-[16px] p-3.5 flex items-center justify-between pop-card shadow-pop font-bold font-cute text-sm">
+
+                    <span><i class="fa-regular fa-calendar-check mr-2"></i> เช็คคิวงานปัจจุบัน</span>
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+               
+
+                <!-- Check Credit -->
+
+                <a href="https://www.facebook.com/share/p/1CzfkvB9Td/" target="_blank" class="bg-p_card_dark rounded-[16px] p-3.5 flex items-center justify-between pop-card shadow-pop">
+
+                    <div class="flex items-center gap-3">
+
+                        <div class="bg-white w-8 h-8 rounded-full flex items-center justify-center text-p_card_dark text-sm">
+
+                            <i class="fa-solid fa-heart"></i>
+
+                        </div>
+
+                        <h4 class="font-cute text-white font-bold text-sm">เช็คเครดิตร้าน ✨</h4>
+
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right text-white text-sm"></i>
+
+                </a>
+
+            </div>
+
+
+            <!-- Rules Card -->
+
+            <div class="bg-p_card_light rounded-[24px] p-5 shadow-pop relative overflow-hidden mb-4 border border-white/50">
+
+                <div class="absolute top-3 right-3 text-white text-3xl opacity-40"><i class="fa-solid fa-feather-pointed"></i></div>
+
+               
+
+                <div class="inline-block bg-white text-p_card_dark font-cute font-bold px-3 py-0.5 rounded-full mb-3 text-[11px] shadow-sm">
+
+                    Importante (กฎการสั่งงาน)
+
+                </div>
+
+               
+
+                <h3 class="text-p_card_dark font-bold mb-3 text-[15px] leading-tight">โอนเงิน = เริ่มงานและยอมรับกฎของร้าน 💸</h3>
+
+               
+
+                <div class="space-y-2 text-[12px] text-p_text relative z-10">
+
+                    <p class="bg-white/60 p-2 rounded-lg backdrop-blur-sm"><strong class="text-p_card_dark">1. แก้งาน:</strong> ฟรี 1 ครั้ง ต่อไป +5-10฿ (แจ้งให้ครบในรอบเดียวน้า)</p>
+
+                    <p class="bg-white/60 p-2 rounded-lg backdrop-blur-sm"><strong class="text-p_card_dark">2. พิมพ์ผิด:</strong> ร้านผิดแก้ฟรี ลูกค้าผิดนิดหน่อยฟรี ผิดเยอะ+5-10฿</p>
+
+                    <p class="bg-white/60 p-2 rounded-lg backdrop-blur-sm"><strong class="text-p_card_dark">3. ก่อนลงไดรฟ์:</strong> ตรวจสอบให้ดี หลังลงไดรฟ์แก้ +5-20฿</p>
+
+                    <p class="bg-white/60 p-2 rounded-lg backdrop-blur-sm leading-snug"><strong class="text-p_card_dark">4. สิ่งที่แก้ไม่ได้ (บวกเพิ่มเยอะ):</strong>
+
+                        หัวป้าย (+20฿ ขึ้นไป), สี/ตัวตูน (+30฿ เพราะจัดวางใหม่หมด)
+
+                    </p>
+
+                    <p class="bg-p_card_dark text-white p-1.5 rounded-lg font-bold text-center mt-2 shadow-pop text-[11px]">
+
+                        🚫 ไม่รับคืนเงินทุกกรณี 🚫
+
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- Briefing Tip -->
+
+            <div class="bg-white rounded-[24px] p-4 shadow-pop text-p_text relative overflow-hidden mb-6 border border-p_card_light">
+
+                <div class="inline-block bg-p_card_light text-p_card_dark font-cute font-bold px-3 py-0.5 rounded-full mb-2 text-[11px]">
+
+                    <i class="fa-solid fa-pen-fancy mr-1"></i> คำแนะนำในการบรีฟ
+
+                </div>
+
+                <div class="text-[12px] font-medium relative z-10 space-y-2 mt-1">
+
+                    <p leading-tight>บรีฟรายละเอียดได้เต็มที่ แนบรูปโทนสีมาได้เลย <span class="text-p_card_dark font-bold">(งดนำงานร้านอื่นมาบรีฟน้า)</span></p>
+
+                    <div class="bg-p_bg p-2.5 rounded-xl border border-p_card_light shadow-sm">
+
+                        <h4 class="font-bold text-p_card_dark text-[11px] mb-0.5"><i class="fa-solid fa-triangle-exclamation"></i> ข้อควรระวัง</h4>
+
+                        <p class="text-[11px] leading-tight">ถ้าบรีฟแค่คำ+โทนสี ที่เหลือให้ร้านออกแบบ <strong class="text-p_card_dark underline">"ไม่แก้ให้"</strong> ทุกกรณีนะคะ!</p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- Gallery -->
+
+            <div class="mb-4">
+
+                <div class="inline-block bg-white text-p_card_dark font-cute font-bold px-4 py-1.5 rounded-full mb-4 text-sm shadow-pop transform -rotate-1 border border-p_card_light">
+
+                    Galería (ผลงาน & ของตกแต่ง)
+
+                </div>
+
+               
+
+                <div class="grid grid-cols-3 gap-2.5">
+
+                    <!-- Item 1 (สีขาว) -->
+
+                    <a href="https://drive.google.com/drive/folders/1LUDNOpLgvTbU0evdFBrlsjHTGSzvqJlR" target="_blank" class="bg-white rounded-[16px] p-2 text-center pop-card shadow-pop flex flex-col h-full border-2 border-dashed border-p_card_light">
+
+                        <div class="bg-p_card_light rounded-lg aspect-square mb-1.5 flex items-center justify-center text-2xl text-white">
+
+                            <i class="fa-solid fa-pen-nib drop-shadow-sm"></i>
+
+                        </div>
+
+                        <h4 class="font-cute font-bold text-p_card_dark text-[10px] leading-tight mb-1">สไตล์ Scribbles</h4>
+
+                        <p class="text-[8px] text-p_text mt-auto bg-p_bg rounded-full py-0.5 font-bold">ดูผลงาน</p>
+
+                    </a>
+
+
+                    <!-- Item 2 (สีฟ้าอ่อน) -->
+
+                    <a href="https://drive.google.com/drive/folders/1Le0B0Ql4FSXM-1SJXQZqgCtLgocpBdp4" target="_blank" class="bg-p_card_light rounded-[16px] p-2 text-center pop-card shadow-pop flex flex-col h-full border-2 border-dashed border-white">
+
+                        <div class="bg-white/50 rounded-lg aspect-square mb-1.5 flex items-center justify-center text-2xl text-p_card_dark">
+
+                            <i class="fa-solid fa-star-of-life drop-shadow-sm"></i>
+
+                        </div>
+
+                        <h4 class="font-cute font-bold text-p_card_dark text-[10px] leading-tight mb-1">สไตล์หลักร้าน</h4>
+
+                        <p class="text-[8px] text-p_card_main mt-auto bg-white rounded-full py-0.5 font-bold">ดูผลงาน</p>
+
+                    </a>
+
+
+                    <!-- Item 3 (สีฟ้าหลัก) -->
+
+                    <a href="https://drive.google.com/drive/folders/15tuYmiiU89W36OW-URROaELfD7rgMv0R" target="_blank" class="bg-p_card_main rounded-[16px] p-2 text-center pop-card shadow-pop flex flex-col h-full border-2 border-dashed border-white/50">
+
+                        <div class="bg-white/30 rounded-lg aspect-square mb-1.5 flex items-center justify-center text-2xl text-white">
+
+                            <i class="fa-solid fa-border-all drop-shadow-sm"></i>
+
+                        </div>
+
+                        <h4 class="font-cute font-bold text-white text-[10px] leading-tight mb-1">สไตล์ทั่วไป</h4>
+
+                        <p class="text-[8px] text-p_card_dark mt-auto bg-white rounded-full py-0.5 font-bold">ดูผลงาน</p>
+
+                    </a>
+
+
+                    <!-- Item 4 (สีฟ้าเข้ม) -->
+
+                    <a href="https://drive.google.com/drive/folders/1m40PQaAH3HNtpzIawu3_-Wol8-3C3z5C" target="_blank" class="bg-p_card_dark rounded-[16px] p-2 text-center pop-card shadow-pop flex flex-col h-full text-white border-2 border-dashed border-p_card_main">
+
+                        <div class="bg-white/20 rounded-lg aspect-square mb-1.5 flex items-center justify-center text-2xl text-white">
+
+                            <i class="fa-solid fa-palette drop-shadow-sm"></i>
+
+                        </div>
+
+                        <h4 class="font-cute font-bold text-[10px] leading-tight text-white mb-1">งานลงสี</h4>
+
+                        <p class="text-[8px] text-p_card_dark mt-auto bg-white rounded-full py-0.5 font-bold">ดูผลงาน</p>
+
+                    </a>
+
+
+                    <!-- Item 5 (สีขาว) -->
+
+                    <a href="https://drive.google.com/drive/folders/1or5RTLlIciM7VRJsukLMHWWwso9VC71i" target="_blank" class="bg-white rounded-[16px] p-2 text-center pop-card shadow-pop flex flex-col h-full border-2 border-dashed border-p_card_light">
+
+                        <div class="bg-p_card_main rounded-lg aspect-square mb-1.5 flex items-center justify-center text-2xl text-white">
+
+                            <i class="fa-solid fa-cubes drop-shadow-sm"></i>
+
+                        </div>
+
+                        <h4 class="font-cute f
